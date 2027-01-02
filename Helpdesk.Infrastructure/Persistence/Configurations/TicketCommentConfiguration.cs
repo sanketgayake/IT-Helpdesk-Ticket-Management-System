@@ -5,10 +5,10 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 namespace Helpdesk.Infrastructure.Persistence.Configurations
 {
     public class TicketCommentConfiguration
-        : IEntityTypeConfiguration<TicketCommnet>
+        : IEntityTypeConfiguration<TicketComment>
     {
         public void Configure(
-            EntityTypeBuilder<TicketCommnet> builder)
+            EntityTypeBuilder<TicketComment> builder)
         {
             builder.ToTable("TicketComments");
 
@@ -31,7 +31,7 @@ namespace Helpdesk.Infrastructure.Persistence.Configurations
             // User Relationship
 
             builder.HasOne(tc => tc.User)
-                .WithMany(u => u.Ticketcomments)
+                .WithMany(u => u.TicketComment)
                 .HasForeignKey(tc => tc.UserId)
                 .OnDelete(DeleteBehavior.Restrict);
         }

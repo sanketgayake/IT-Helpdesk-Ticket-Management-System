@@ -1,7 +1,7 @@
 ﻿using Helpdesk.Domain.Common;
 namespace Helpdesk.Domain.Entities
 { 
-   public class TicketCommnet : BaseEntity
+   public class TicketComment : BaseEntity
 {
     public int TicketId { get; set; }
     public int UserId { get; set; }

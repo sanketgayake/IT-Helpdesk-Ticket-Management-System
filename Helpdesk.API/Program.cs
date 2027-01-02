@@ -1,30 +1,34 @@
-using Helpdesk.Infrastructure.Persistence;
-using Microsoft.EntityFrameworkCore;
+using Helpdesk.Application;
+using Helpdesk.Infrastructure;
+using Helpdesk.API.Middlewares;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-
+// Register Services
 builder.Services.AddControllers();
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
-builder.Services.AddDbContext<AppDbContext>(options =>
-options.UseSqlServer(
-    builder.Configuration.GetConnectionString("DefaultConnection")));
+// Application Layer
+builder.Services.AddApplication();
 
+// Infrastructure Layer
+builder.Services.AddInfrastructure(builder.Configuration);
 
-
-
-
-
+// Swagger Configuration
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
+// Global Exception Handling
+app.UseMiddleware<ExceptionHandlingMiddleware>();
+
+// Development Environment
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
+    app.UseSwagger();
+    app.UseSwaggerUI();
 }
 
 app.UseHttpsRedirection();

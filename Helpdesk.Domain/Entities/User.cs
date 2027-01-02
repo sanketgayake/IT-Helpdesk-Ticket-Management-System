@@ -34,8 +34,8 @@ namespace Helpdesk.Domain.Entities
             = new List<Ticket>();
 
 
-        public ICollection<TicketCommnet> Ticketcomments { get; set; }
-            = new List<TicketCommnet>();
+        public ICollection<TicketComment> TicketComment { get; set; }
+            = new List<TicketComment>();
 
         public ICollection<TicketHistory> TicketHistories { get; set; }
              = new List<TicketHistory>();

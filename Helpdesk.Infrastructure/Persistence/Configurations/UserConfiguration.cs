@@ -31,8 +31,9 @@ namespace Helpdesk.Infrastructure.Persistence.Configurations
                 .HasMaxLength(500);
 
             builder.Property(u => u.Role)
-                .HasConversion<int>()
-                .HasDefaultValue(UserRole.Employee);
+                 .HasConversion<int>()
+                 .HasDefaultValue(UserRole.Employee)
+                 .HasSentinel((UserRole)0);
 
             builder.Property(u => u.IsActive)
                 .HasDefaultValue(true);

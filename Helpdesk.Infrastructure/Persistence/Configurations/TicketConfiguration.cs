@@ -30,12 +30,14 @@ namespace Helpdesk.Infrastructure.Persistence.Configurations
                 .IsRequired();
 
             builder.Property(t => t.Priority)
-                .HasConversion<int>()
-                .HasDefaultValue(TicketPriority.Medium);
+             .HasConversion<int>()
+             .HasDefaultValue(TicketPriority.Medium)
+             .HasSentinel((TicketPriority)0);
 
             builder.Property(t => t.Status)
                 .HasConversion<int>()
-                .HasDefaultValue(TicketStatus.Open);
+                .HasDefaultValue(TicketStatus.Open)
+                .HasSentinel((TicketStatus)0);
 
             builder.Property(t => t.Resolution)
                 .IsRequired(false);
@@ -63,7 +65,7 @@ namespace Helpdesk.Infrastructure.Persistence.Configurations
 
             builder.HasOne(t => t.Creator)
                 .WithMany(u => u.CreatedTickets)
-                .HasForeignKey(t => t.CretedBy)
+                .HasForeignKey(t => t.CreatedBy)
                 .OnDelete(DeleteBehavior.Restrict);
 
             // Ticket Assignee Relationship

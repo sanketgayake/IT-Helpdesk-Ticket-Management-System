@@ -1,6 +1,11 @@
-@Helpdesk.API_HostAddress = http://localhost:5208
 
-GET {{Helpdesk.API_HostAddress}}/weatherforecast/
-Accept: application/json
 
-###
+GET https://localhost:7283/api/tickets/test-error
+Content-Type: application/json
+
+{
+  "title": "Invalid Ticket Test",
+  "description": "Testing non-existing ticket update.",
+  "categoryId": 3,
+  "priority": 2
+}

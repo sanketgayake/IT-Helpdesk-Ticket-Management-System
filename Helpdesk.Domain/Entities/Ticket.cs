@@ -10,7 +10,7 @@ namespace Helpdesk.Domain.Entities
         public string Title { get; set; } = string.Empty;
         public string Description { get; set; } = string.Empty;
         public int CategoryId { get; set; }
-        public int CretedBy { get; set; }
+        public int CreatedBy { get; set; }
         public int? AssignedTo { get; set; }
 
         public TicketPriority Priority { get; set; } = TicketPriority.Medium;
@@ -28,7 +28,7 @@ namespace Helpdesk.Domain.Entities
         public User ? Assignee { get; set; }
 
 
-        public ICollection<TicketCommnet> Comments { get; set; } = new List<TicketCommnet>();
+        public ICollection<TicketComment> Comments { get; set; } = new List<TicketComment>();
         public ICollection<TicketHistory> Histories { get; set; } = new List<TicketHistory>();
 
     }

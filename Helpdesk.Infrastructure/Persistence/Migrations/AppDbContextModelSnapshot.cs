@@ -168,7 +168,7 @@ namespace Helpdesk.Infrastructure.Persistence.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
 
-                    b.Property<int>("CretedBy")
+                    b.Property<int>("CreatedBy")
                         .HasColumnType("int");
 
                     b.Property<string>("Description")
@@ -210,7 +210,7 @@ namespace Helpdesk.Infrastructure.Persistence.Migrations
 
                     b.HasIndex("CategoryId");
 
-                    b.HasIndex("CretedBy");
+                    b.HasIndex("CreatedBy");
 
                     b.HasIndex("TicketNumber")
                         .IsUnique();
@@ -218,7 +218,7 @@ namespace Helpdesk.Infrastructure.Persistence.Migrations
                     b.ToTable("Tickets", (string)null);
                 });
 
-            modelBuilder.Entity("Helpdesk.Domain.Entities.TicketCommnet", b =>
+            modelBuilder.Entity("Helpdesk.Domain.Entities.TicketComment", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -352,7 +352,7 @@ namespace Helpdesk.Infrastructure.Persistence.Migrations
 
                     b.HasOne("Helpdesk.Domain.Entities.User", "Creator")
                         .WithMany("CreatedTickets")
-                        .HasForeignKey("CretedBy")
+                        .HasForeignKey("CreatedBy")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
@@ -363,7 +363,7 @@ namespace Helpdesk.Infrastructure.Persistence.Migrations
                     b.Navigation("Creator");
                 });
 
-            modelBuilder.Entity("Helpdesk.Domain.Entities.TicketCommnet", b =>
+            modelBuilder.Entity("Helpdesk.Domain.Entities.TicketComment", b =>
                 {
                     b.HasOne("Helpdesk.Domain.Entities.Ticket", "Ticket")
                         .WithMany("Comments")
@@ -372,7 +372,7 @@ namespace Helpdesk.Infrastructure.Persistence.Migrations
                         .IsRequired();
 
                     b.HasOne("Helpdesk.Domain.Entities.User", "User")
-                        .WithMany("Ticketcomments")
+                        .WithMany("TicketComment")
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
@@ -435,9 +435,9 @@ namespace Helpdesk.Infrastructure.Persistence.Migrations
 
                     b.Navigation("CreatedTickets");
 
-                    b.Navigation("TicketHistories");
+                    b.Navigation("TicketComment");
 
-                    b.Navigation("Ticketcomments");
+                    b.Navigation("TicketHistories");
                 });
 #pragma warning restore 612, 618
         }
